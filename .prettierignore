@@ -11,9 +11,7 @@ go.sum
 # Written by the release job, not by hand.
 CHANGELOG.md
 
-# Vale's downloaded style packages.
-styles/Google/
-styles/proselint/
+# The committed write-good style: somebody else's files.
 styles/write-good/
 
 # Claude Code's own local tooling, not this repository's own prose.

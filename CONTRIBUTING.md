@@ -64,9 +64,11 @@ advisories` issue and closes it when the audits are clean. Nothing is ignored.
 - **[Docker](https://docker.com)**, which the hooks use to run `gofmt`,
   `golangci-lint` and `go test` at a pinned version rather than whatever the
   host toolchain happens to have, and to build/lint the `Dockerfile` itself.
-- **[Vale](https://vale.sh)**, installed separately (your package manager
-  probably has it, or `go install github.com/vale-cli/vale/v3/cmd/vale`) —
-  a standalone Go binary, not something `bunx` can resolve.
+- **[Vale](https://vale.sh)** needs nothing installed: `scripts/vale.sh` runs
+  it under docker from a
+  [container image](https://github.com/alrayyes/vale) that carries both style
+  packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
+  Dependabot bumps it there.
 
 One command installs the tooling and the git hooks:
 

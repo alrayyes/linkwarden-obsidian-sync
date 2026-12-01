@@ -11,10 +11,5 @@ packaging/aur/pkg/
 packaging/aur/*.tar.gz
 packaging/aur/*.pkg.tar.*
 
-# Vale's style packages, downloaded by `vale sync`, not committed.
-/styles/Google/
-/styles/proselint/
-/styles/write-good/
-
 # Claude Code: generated OpenSpec skills/commands and session state.
 /.claude/
