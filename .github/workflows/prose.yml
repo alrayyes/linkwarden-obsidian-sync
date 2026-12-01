@@ -19,6 +19,7 @@ on:
       - scripts/vale.sh
       - .github/vale/**
       - .ltex.json
+      - .github/ltex/**
       - styles/**
       - .github/workflows/prose.yml
       - scripts/lint-mechanics.sh
@@ -30,6 +31,7 @@ on:
       - scripts/vale.sh
       - .github/vale/**
       - .ltex.json
+      - .github/ltex/**
       - styles/**
       - .github/workflows/prose.yml
       - scripts/lint-mechanics.sh

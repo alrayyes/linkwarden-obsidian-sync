@@ -120,7 +120,7 @@ Every key can also be set via the environment variable of the same shape —
 are set, useful for configuring this without a mounted file (a container,
 say).
 
-`linkwarden_token` is a JWT from Linkwarden's own **Settings → Access
+The `linkwarden_token` is a JWT from Linkwarden's own **Settings → Access
 Tokens**, sent as `Authorization: Bearer <token>`. It's a personal
 credential scoped to your Linkwarden account, not something this tool
 generates — keep the config file's permissions tight (`init` writes it
