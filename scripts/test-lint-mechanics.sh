@@ -18,7 +18,7 @@ fail() {
 
 # The script looks for ltex under the cache, at its pinned version, so the fake
 # goes there. The cache and HOME point at the temp dir: the real one is untouched.
-version=$(sed -n 's/^VERSION=//p' "$root/scripts/lint-mechanics.sh")
+version=none
 export XDG_CACHE_HOME="$tmp/cache" HOME="$tmp/home"
 ltex="$XDG_CACHE_HOME/ltex-ls-plus/$version/ltex-ls-plus-$version"
 mkdir -p "$ltex/bin" "$ltex/jdk-fake" "$HOME" "$tmp/repo/scripts" "$tmp/repo/openspec/changes" "$tmp/repo/.github"
@@ -28,6 +28,8 @@ cat >"$ltex/bin/ltex-cli-plus" <<FAKE
 printf '%s\n' "\$@" | grep -v '^--' >"$tmp/seen"
 FAKE
 chmod +x "$ltex/bin/ltex-cli-plus"
+# The script runs an ltex-cli-plus on PATH as it is, so the fake goes first on it.
+export PATH="$ltex/bin:$PATH"
 
 cd "$tmp/repo"
 git init -q

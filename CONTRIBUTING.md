@@ -90,10 +90,9 @@ code 3). `scripts/lint-prose.sh` and `scripts/lint-mechanics.sh` are what
 the hooks and CI both actually run, so there's one place to look, not two
 that can drift.
 
-The first `pre-push` (or `bun run lint:mechanics`) downloads
-`ltex-ls-plus`, which ships its own JDK: about 300 MB, once per machine,
-cached under `$XDG_CACHE_HOME` afterwards. A run over this repo's docs
-takes about ten seconds once that's cached.
+The first `pre-push` (or `bun run lint:mechanics`) pulls the grammar checker
+image that `.github/ltex/Dockerfile` pins, once per machine. A run over this
+repo's docs takes about ten seconds after that.
 
 The pre-push hook checks only the Markdown in your push, and every document when
 `.ltex.json` or `scripts/lint-mechanics.sh` changed. CI, and

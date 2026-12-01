@@ -41,7 +41,7 @@ pre-commit:
       run: bunx markdownlint-cli2 --no-globs {staged_files}
 
     # Fast enough for a commit — Vale itself runs in well under a second.
-    # LTeX is not (~300MB download, ~10s a run even cached), so mechanics
+    # LTeX is not (a JVM start, ~10s a run), so mechanics
     # run at push instead, where the wait is paid once rather than per
     # commit. Bare invocation, no --minAlertLevel flag: a warning-only
     # finding exits 0 (confirmed live), so this only fails on the same
@@ -119,9 +119,9 @@ pre-push:
     - name: vale
       run: bun run lint:prose
 
-    # Grammar and spelling. Left out of pre-commit on the grounds that it's
-    # a ~300MB download, which it is — but it caches outside the repository
-    # and then costs about ten seconds. It takes only the Markdown in the
+    # Grammar and spelling. Left out of pre-commit on the grounds that it
+    # starts a JVM from an image that has to be pulled once, which it does —
+    # but a run then costs about ten seconds. It takes only the Markdown in the
     # push (a change to .ltex.json or the script checks all of it), so a push
     # with no prose never starts the JVM. CI checks everything.
     - name: mechanics
@@ -129,6 +129,7 @@ pre-push:
         - "*.md"
         - ".ltex.json"
         - "scripts/lint-mechanics.sh"
+        - ".github/ltex/Dockerfile"
       run: ./scripts/lint-mechanics.sh {push_files}
 
     - name: docker-build
