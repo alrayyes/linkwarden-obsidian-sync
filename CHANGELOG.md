@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.9](https://github.com/alrayyes/linkwarden-obsidian-sync/compare/v2.6.8...v2.6.9) (2026-12-01)
+
+
+### Bug Fixes
+
+* Bump go.yaml.in/yaml/v3 from 3.0.5 to 3.0.6 in the gomod group ([#162](https://github.com/alrayyes/linkwarden-obsidian-sync/issues/162)) ([fbb4e2d](https://github.com/alrayyes/linkwarden-obsidian-sync/commit/fbb4e2dd4e64a4d20c3541d63150e622bdd230bc))
+
 ## [2.6.8](https://github.com/alrayyes/linkwarden-obsidian-sync/compare/v2.6.7...v2.6.8) (2026-11-22)
 
 
