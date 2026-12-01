@@ -52,7 +52,7 @@ pre-commit:
         - "CHANGELOG.md"
         - "openspec/**"
         - ".github/PULL_REQUEST_TEMPLATE.md"
-      run: vale {staged_files}
+      run: ./scripts/vale.sh {staged_files}
 
 commit-msg:
   jobs:

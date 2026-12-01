@@ -6,10 +6,7 @@ globs:
 ignores:
   - CHANGELOG.md # written by the release job, not by hand
   - "**/node_modules/**"
-  # Vale's style packages, downloaded by `vale sync`. Somebody else's docs,
-  # held to somebody else's rules.
-  - "styles/Google/**"
-  - "styles/proselint/**"
+  # The committed write-good style: somebody else's docs.
   - "styles/write-good/**"
   # Claude Code's own local tooling, not this repository's own prose.
   - ".claude/**"
