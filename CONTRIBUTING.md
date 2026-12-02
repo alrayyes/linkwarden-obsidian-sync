@@ -29,13 +29,13 @@ means `go.mod`/`go.sum` have drifted from what `go mod tidy` would produce.
 Lint with golangci-lint, configured in `.golangci.yml`:
 
 ```shell
-golangci-lint run ./...
+./scripts/hook-tool.sh golangci-lint golangci-lint run ./...
 ```
 
 CI runs the same checks and separately lints and builds the `Dockerfile`:
 
 ```shell
-docker run --rm -i hadolint/hadolint:v2.15.1 < Dockerfile
+./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o linkwarden-obsidian-sync ./cmd/linkwarden-obsidian-sync
 docker build -t linkwarden-obsidian-sync:local .
 ```
@@ -61,9 +61,12 @@ advisories` issue and closes it when the audits are clean. Nothing is ignored.
   the [lefthook](https://lefthook.dev) that runs the git hooks. There's a
   `package.json`, but nothing here is JavaScript; it exists only so those
   tools resolve and stay pinned.
-- **[Docker](https://docker.com)**, which the hooks use to run `gofmt`,
-  `golangci-lint` and `go test` at a pinned version rather than whatever the
-  host toolchain happens to have, and to build/lint the `Dockerfile` itself.
+- **[Docker](https://docker.com)**, which the hooks and CI use, through
+  `scripts/hook-tool.sh`, to run `gofmt`, `golangci-lint`, `go test`, hadolint
+  and `goreleaser check` from the images `.github/golang`,
+  `.github/golangci-lint`, `.github/hadolint` and `.github/goreleaser` pin,
+  rather than whatever the host toolchain happens to have, and to build the
+  `Dockerfile` itself.
 - **[Vale](https://vale.sh)** needs nothing installed: `scripts/vale.sh` runs
   it under docker from a
   [container image](https://github.com/alrayyes/vale) that carries both style
