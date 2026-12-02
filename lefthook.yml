@@ -14,17 +14,12 @@ pre-commit:
   jobs:
     - name: gofmt
       glob: "*.go"
-      run: >-
-        docker run --rm --user "$(id -u):$(id -g)"
-        -v "$(pwd):/src" -w /src
-        -e GOCACHE=/gocache -v "$HOME/.cache/go-build-docker:/gocache"
-        -e GOMODCACHE=/gomod -v "$HOME/.cache/go-mod-docker:/gomod"
-        golang:1.27.2-bookworm gofmt -w {staged_files}
+      run: ./scripts/hook-tool.sh go gofmt -w {staged_files}
       stage_fixed: true
 
     - name: hadolint
       glob: "Dockerfile"
-      run: docker run --rm -i hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d < Dockerfile
+      run: ./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 
     # Prettier decides the layout, markdownlint then judges what Prettier
     # produced — the other order has markdownlint fixing something Prettier
@@ -71,8 +66,8 @@ pre-push:
   parallel: true
   jobs:
     - name: golangci-lint
-      # Pinned to the same v2.14.0 ci.yml's golangci-lint-action uses, so the
-      # hook and CI can't drift.
+      # Pinned in .github/golangci-lint/Dockerfile, which ci.yml runs too, so
+      # the hook and CI can't drift.
       #
       # Not rules/go-lint.md's own v2.12.2 example: v2.12.2 is built with
       # go1.26, which refuses to load config against this repo's go 1.27.2
@@ -80,29 +75,16 @@ pre-push:
       # lower than the targeted Go version") — confirmed live, the exact
       # failure mode that rule's own reasoning warns about. v2.14.0 is built
       # with go1.27.0 or later.
-      run: >-
-        docker run --rm --user "$(id -u):$(id -g)"
-        -v "$(pwd):/src" -w /src
-        -e GOCACHE=/gocache -v "$HOME/.cache/go-build-docker:/gocache"
-        -e GOLANGCI_LINT_CACHE=/cache -v "$HOME/.cache/golangci-lint-docker:/cache"
-        golangci/golangci-lint:v2.14.0 golangci-lint run ./...
+      run: ./scripts/hook-tool.sh golangci-lint golangci-lint run ./...
 
     - name: test
-      run: >-
-        docker run --rm --user "$(id -u):$(id -g)"
-        -v "$(pwd):/src" -w /src
-        -e GOCACHE=/gocache -v "$HOME/.cache/go-build-docker:/gocache"
-        -e GOMODCACHE=/gomod -v "$HOME/.cache/go-mod-docker:/gomod"
-        golang:1.27.2-bookworm go test ./... -race
+      run: ./scripts/hook-tool.sh go go test ./... -race
 
     - name: hadolint
-      run: docker run --rm -i hadolint/hadolint:v2.15.1@sha256:32dac94127fd60b7b7e3fbfc65e1383b9b5e25c9bfd7b8536de7a539fe68a12d < Dockerfile
+      run: ./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 
     - name: goreleaser-check
-      run: >-
-        docker run --rm --user "$(id -u):$(id -g)"
-        -v "$(pwd):/src" -w /src
-        goreleaser/goreleaser:v2.17.1 check
+      run: ./scripts/hook-tool.sh goreleaser check
 
     # package.json scripts rather than the commands spelled out, because CI
     # runs the same ones and a literal copied into two files drifts the
@@ -134,12 +116,8 @@ pre-push:
 
     - name: docker-build
       run: >-
-        docker run --rm --user "$(id -u):$(id -g)"
-        -v "$(pwd):/src" -w /src
-        -e GOCACHE=/gocache -v "$HOME/.cache/go-build-docker:/gocache"
-        -e GOMODCACHE=/gomod -v "$HOME/.cache/go-mod-docker:/gomod"
-        -e CGO_ENABLED=0 -e GOOS=linux -e GOARCH=amd64
-        golang:1.27.2-bookworm go build -o linkwarden-obsidian-sync ./cmd/linkwarden-obsidian-sync
+        ./scripts/hook-tool.sh go env CGO_ENABLED=0 GOOS=linux GOARCH=amd64
+        go build -o linkwarden-obsidian-sync ./cmd/linkwarden-obsidian-sync
         && docker build -t linkwarden-obsidian-sync:pre-push-check .
         && rm -f linkwarden-obsidian-sync
         && docker rmi linkwarden-obsidian-sync:pre-push-check

@@ -79,6 +79,28 @@ updates:
         patterns: ["*"]
         update-types: [major]
 
+  # The stub Dockerfiles that pin the Go tools, hadolint and goreleaser for
+  # scripts/hook-tool.sh. ci: because it changes the pipeline, not what ships.
+  - package-ecosystem: docker
+    directories:
+      - /.github/golang
+      - /.github/golangci-lint
+      - /.github/hadolint
+      - /.github/shellcheck
+      - /.github/goreleaser
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      hook-tools:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      hook-tools-major:
+        patterns: ["*"]
+        update-types: [major]
+
   # The stub Dockerfile that pins the ltex image scripts/lint-mechanics.sh runs,
   # because Dependabot reads Dockerfiles and not a script. ci: because it
   # changes the pipeline, not what ships.
