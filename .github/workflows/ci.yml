@@ -119,7 +119,7 @@ jobs:
           mode: gate
           command: go run golang.org/x/vuln/cmd/govulncheck@v1.8.0 ./...
 
-  # bun.lock only pins dev tooling (commitlint, lefthook, prettier,
+  # bun.lock only pins dev tooling (commitlint, lefthook, biome,
   # markdownlint), but an advisory in it still runs on every contributor's
   # machine. The bun version comes from package.json's packageManager so CI
   # and the lockfile agree; the advisory database differs between bun
