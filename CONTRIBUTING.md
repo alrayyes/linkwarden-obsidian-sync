@@ -56,7 +56,7 @@ advisories` issue and closes it when the audits are clean. Nothing is ignored.
 
 - **Go**, version matching the `go` directive in `go.mod`.
 - **[bun](https://bun.sh)**, for the tooling that isn't Go — commitlint,
-  [Prettier](https://prettier.io) and
+  [Biome](https://biome.io) and
   [markdownlint-cli2](https://github.com/DavidAnson/markdownlint-cli2), and
   the [lefthook](https://lefthook.dev) that runs the git hooks. There's a
   `package.json`, but nothing here is JavaScript; it exists only so those
@@ -86,7 +86,7 @@ at the pipeline otherwise, not at the commit.
 ### Prose and docs linting
 
 README.md, CONTRIBUTING.md, SECURITY.md, docs/USAGE.md and docs/INSTALL.md
-are linted the same way the code is, across four tiers: Prettier (layout),
+are linted the same way the code is, across four tiers: Biome (layout),
 markdownlint-cli2 (structure), Vale (style — a warning, never a hook
 failure) and ltex-cli-plus (grammar and spelling — a real failure, exit
 code 3). `scripts/lint-prose.sh` and `scripts/lint-mechanics.sh` are what

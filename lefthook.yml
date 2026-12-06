@@ -21,12 +21,12 @@ pre-commit:
       glob: "Dockerfile"
       run: ./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 
-    # Prettier decides the layout, markdownlint then judges what Prettier
-    # produced — the other order has markdownlint fixing something Prettier
+    # Biome decides the layout, markdownlint then judges what Biome
+    # produced — the other order has markdownlint fixing something Biome
     # is about to overwrite.
-    - name: prettier
+    - name: biome
       glob: "*.{md,yml,yaml}"
-      run: bunx prettier --write {staged_files}
+      run: bunx biome format --write {staged_files}
       stage_fixed: true
 
     - name: markdownlint
@@ -89,7 +89,7 @@ pre-push:
     # package.json scripts rather than the commands spelled out, because CI
     # runs the same ones and a literal copied into two files drifts the
     # first time somebody edits one of them.
-    - name: prettier
+    - name: biome
       run: bun run format:check
 
     - name: markdownlint
