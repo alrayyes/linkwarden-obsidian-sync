@@ -185,8 +185,8 @@ jobs:
           echo "--- ssh -vvv connectivity test (expect Permission denied, not a host-key error) ---"
           ssh -vvv -i "$HOME/.ssh/aur_ed25519" -o IdentitiesOnly=yes -o UserKnownHostsFile="$HOME/.ssh/known_hosts" -T aur@aur.archlinux.org 2>&1 | tail -60 || true
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/aur_ed25519 -o IdentitiesOnly=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "linkwarden-obsidian-sync release"
+          git config --global user.email "alias+aur@ryankes.eu"
           aurdir=$(mktemp -d)
           if ! git clone ssh://aur@aur.archlinux.org/linkwarden-obsidian-sync.git "$aurdir"; then
             echo "clone failed — expected on the first-ever publish, since AUR has nothing at this path yet; initializing a fresh repo instead"
