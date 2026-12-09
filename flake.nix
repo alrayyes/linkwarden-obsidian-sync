@@ -63,6 +63,12 @@
             homepage = "https://github.com/alrayyes/linkwarden-obsidian-sync";
             license = pkgs.lib.licenses.gpl3Only;
             mainProgram = "linkwarden-obsidian-sync";
+            maintainers = [
+              {
+                name = "Ryan Kes";
+                email = "alias+nix@ryankes.eu";
+              }
+            ];
           };
         };
 
