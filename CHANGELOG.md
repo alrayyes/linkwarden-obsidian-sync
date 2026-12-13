@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.6.10](https://github.com/alrayyes/linkwarden-obsidian-sync/compare/v2.6.9...v2.6.10) (2026-12-13)
+
+
+### Bug Fixes
+
+* Bump golang.org/x/term from 0.48.0 to 0.49.0 in the gomod group ([#174](https://github.com/alrayyes/linkwarden-obsidian-sync/issues/174)) ([0b69683](https://github.com/alrayyes/linkwarden-obsidian-sync/commit/0b69683572a80fa7a7cdd1ab3719285392ecfba6))
+
 ## [2.6.9](https://github.com/alrayyes/linkwarden-obsidian-sync/compare/v2.6.8...v2.6.9) (2026-12-01)
 
 
