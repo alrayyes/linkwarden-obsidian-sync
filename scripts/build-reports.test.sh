@@ -25,7 +25,6 @@ fail() {
 for f in \
   reports/index.html \
   reports/tests/unit.xml \
-  reports/coverage/index.html \
   reports/coverage/coverage.xml \
   reports/coverage/coverage.out; do
   [ -s "$site/$f" ] || fail "$f is missing or empty"

@@ -7,7 +7,8 @@
 # Writes <site-dir>/reports/. The Pages root for this repo is already
 # /linkwarden-obsidian-sync/, so the layout starts at reports/ with no repo
 # prefix. REPORTS_COMMIT and REPORTS_DATE override the values shown on the
-# index page (the tests use them to stay deterministic).
+# index page (the tests use them to stay deterministic). The coverage HTML is
+# the ReportGenerator step's in ci.yml, built from coverage.xml.
 set -euo pipefail
 
 site="${1:?usage: build-reports.sh <site-dir> <junit.xml> <coverage.out>}"
@@ -27,7 +28,6 @@ cp "$profile" "$reports/coverage/coverage.out"
 # pinned, and `go run pkg@version` keeps it out of go.mod so `go mod tidy
 # -diff` stays clean.
 go run github.com/boumenot/gocover-cobertura@v1.5.0 < "$profile" > "$reports/coverage/coverage.xml"
-go tool cover -html="$profile" -o "$reports/coverage/index.html"
 
 cat > "$reports/index.html" <<HTML
 <!doctype html>

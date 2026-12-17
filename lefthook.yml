@@ -83,6 +83,9 @@ pre-push:
     - name: hadolint
       run: ./scripts/hook-tool.sh hadolint hadolint - < Dockerfile
 
+    - name: coverage-report-test
+      run: ./scripts/test-coverage-report.sh && ./scripts/hook-tool.sh shellcheck scripts/test-coverage-report.sh
+
     - name: goreleaser-check
       run: ./scripts/hook-tool.sh goreleaser check
 
