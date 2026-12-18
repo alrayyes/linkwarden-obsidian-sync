@@ -22,6 +22,7 @@ reports="$site/reports"
 mkdir -p "$reports/tests" "$reports/coverage"
 
 cp "$junit" "$reports/tests/unit.xml"
+python3 "$(dirname "$0")/tests-index.py" "$reports/tests"
 cp "$profile" "$reports/coverage/coverage.out"
 
 # Cobertura is the one coverage format every viewer reads. The version is
