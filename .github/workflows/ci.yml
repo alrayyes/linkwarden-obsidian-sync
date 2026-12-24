@@ -67,6 +67,12 @@ jobs:
           report_type: test_results
           files: junit.xml
           fail_ci_if_error: false
+      # Report-only: prints functions nothing reaches that .deadcode-allow
+      # doesn't list. A finding passes, a broken run fails. Not a hook.
+      - name: deadcode (report-only)
+        run: scripts/deadcode-report
+      - name: the dead-code report's cases
+        run: sh scripts/test-deadcode-report && shellcheck scripts/deadcode-report scripts/test-deadcode-report
 
   # Works out whether a pull request touched what an audit reads. A skipped job reports
   # success, so branch protection can still require it; a `paths:` filter on the workflow
