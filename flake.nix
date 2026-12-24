@@ -47,7 +47,7 @@
           # CI refreshes it on Dependabot Go PRs (vendor-hash-update.yml);
           # for any other change run scripts/update-vendor-hash.sh, which
           # builds, reads the "got:" hash Nix reports, and writes it here.
-          vendorHash = "sha256-mr2FHnfwS38xMRfYIn0QSg0cB9PW1VodnEufEXPq7/E=";
+          vendorHash = "sha256-Ope8C/QBuc1vRmxzhEHL7nn/Ey7KB81r1Us+9qpDiwY=";
           subPackages = [ "cmd/linkwarden-obsidian-sync" ];
           # Matches goreleaser's own ldflags in .goreleaser.yaml, other
           # than the version source: goreleaser reads it off the tag,
