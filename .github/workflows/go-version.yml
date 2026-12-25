@@ -29,6 +29,13 @@ jobs:
         run: |
           version=$(./scripts/bump-go.sh)
           echo "version=$version" >>"$GITHUB_OUTPUT"
+      # The flake's Go has to be at least go.mod's, so nixpkgs moves too.
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c # v32.1.1
+        if: steps.bump.outputs.version != ''
+        with:
+          extra_nix_config: experimental-features = nix-command flakes
+      - if: steps.bump.outputs.version != ''
+        run: nix flake update nixpkgs
       - name: open the pull request
         if: steps.bump.outputs.version != ''
         env:
