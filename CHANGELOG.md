@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.6.11](https://github.com/alrayyes/linkwarden-obsidian-sync/compare/v2.6.10...v2.6.11) (2026-12-25)
+
+
+### Bug Fixes
+
+* **ci:** keep the go bump test out of the real repo ([#193](https://github.com/alrayyes/linkwarden-obsidian-sync/issues/193)) ([1a98e1f](https://github.com/alrayyes/linkwarden-obsidian-sync/commit/1a98e1f5a4e724581507acd13c690823bc23ba13)), refs [#192](https://github.com/alrayyes/linkwarden-obsidian-sync/issues/192)
+* **deps:** build with go 1.27.5 ([#191](https://github.com/alrayyes/linkwarden-obsidian-sync/issues/191)) ([a606043](https://github.com/alrayyes/linkwarden-obsidian-sync/commit/a6060433762b7a9fb96ab2c8b1d355aff3dfee6d))
+
 ## [2.6.10](https://github.com/alrayyes/linkwarden-obsidian-sync/compare/v2.6.9...v2.6.10) (2026-12-13)
 
 
